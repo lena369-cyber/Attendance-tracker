@@ -38,6 +38,11 @@
     kpiGreenRate: document.getElementById("kpi-green-rate"),
     kpiStreak: document.getElementById("kpi-streak"),
 
+    heroLiveList: document.getElementById("hero-live-list"),
+    heroOnlineCount: document.getElementById("hero-online-count"),
+    heroMiniRate: document.getElementById("hero-mini-rate"),
+    heroMiniCo2: document.getElementById("hero-mini-co2"),
+
     checkinForm: document.getElementById("checkin-form"),
     memberName: document.getElementById("member-name"),
     nameError: document.getElementById("name-error"),
@@ -145,7 +150,7 @@
   }
 
   function initScrollSpyAndReveal() {
-    const sections = ["home", "tracker", "impact", "manifesto"]
+    const sections = ["features", "how-it-works", "tracker", "impact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -537,14 +542,14 @@
       rect.setAttribute("width", String(barW));
       rect.setAttribute("height", String(Math.max(2, barH)));
       rect.setAttribute("rx", "4");
-      rect.setAttribute("fill", d.day === "TODAY" ? "#B7F04B" : "rgba(183, 240, 75, 0.72)");
+      rect.setAttribute("fill", d.day === "TODAY" ? "#34D399" : "rgba(52, 211, 153, 0.72)");
       g.appendChild(rect);
 
       const dayTxt = document.createElementNS(ns, "text");
       dayTxt.setAttribute("x", String(centerX));
       dayTxt.setAttribute("y", String(H - 14));
       dayTxt.setAttribute("text-anchor", "middle");
-      dayTxt.setAttribute("fill", d.day === "TODAY" ? "#B7F04B" : "#F4F3EE");
+      dayTxt.setAttribute("fill", d.day === "TODAY" ? "#34D399" : "#FFFFFF");
       dayTxt.setAttribute("font-family", "JetBrains Mono, monospace");
       dayTxt.setAttribute("font-size", "11");
       dayTxt.setAttribute("font-weight", d.day === "TODAY" ? "700" : "500");
@@ -559,7 +564,7 @@
 
       const hideTip = () => {
         dom.chartTooltip.hidden = true;
-        rect.setAttribute("fill", d.day === "TODAY" ? "#B7F04B" : "rgba(183, 240, 75, 0.72)");
+        rect.setAttribute("fill", d.day === "TODAY" ? "#34D399" : "rgba(52, 211, 153, 0.72)");
       };
 
       g.addEventListener("mouseenter", showTip);
@@ -760,6 +765,52 @@
   /* ------------------------------------------------------------------------
      Render Orchestration & Event Wiring
      ------------------------------------------------------------------------ */
+  function renderHeroControlCard(stats) {
+    if (dom.heroOnlineCount) {
+      dom.heroOnlineCount.textContent = `${stats.totalActive} team members logged`;
+    }
+    if (dom.heroMiniRate) {
+      dom.heroMiniRate.textContent = `${stats.greenRate}% GREEN`;
+    }
+    if (dom.heroMiniCo2) {
+      dom.heroMiniCo2.textContent = `${stats.totalCo2Saved.toFixed(1)} kg`;
+    }
+    if (!dom.heroLiveList) return;
+
+    const ranked = state.entries
+      .filter((e) => e.status !== "Away")
+      .map((e) => ({
+        name: e.name,
+        saved: calculateCo2SavedKg(e.mode, e.distance)
+      }))
+      .sort((a, b) => b.saved - a.saved)
+      .slice(0, 3);
+
+    dom.heroLiveList.innerHTML = "";
+    const ranks = ["1st", "2nd", "3rd"];
+    const classes = ["rank-1", "rank-2", "rank-3"];
+
+    ranked.forEach((item, index) => {
+      const li = document.createElement("li");
+      li.className = `leader-row ${classes[index] || "rank-3"}`;
+
+      const badge = document.createElement("span");
+      badge.className = "leader-rank-badge";
+      badge.textContent = ranks[index] || `${index + 1}`;
+
+      const name = document.createElement("span");
+      name.className = "leader-name";
+      name.textContent = item.name;
+
+      const co2 = document.createElement("span");
+      co2.className = "leader-co2";
+      co2.textContent = `+${item.saved.toFixed(1)} kg`;
+
+      li.append(badge, name, co2);
+      dom.heroLiveList.appendChild(li);
+    });
+  }
+
   function updateWhatsappLinks(stats) {
     if (!dom.whatsappLinks.length) return;
     const summary = `Attendance-tracker Daily Update: ${stats.totalActive} check-ins (${stats.onSiteCount} on-site, ${stats.remoteCount} remote), ${stats.totalCo2Saved.toFixed(1)} kg CO2 avoided today (${stats.greenRate}% green transit).`;
@@ -771,6 +822,7 @@
 
   function renderAll() {
     const stats = renderKpis();
+    renderHeroControlCard(stats);
     renderLedger();
     renderWeeklyChart(stats);
     updateWhatsappLinks(stats);

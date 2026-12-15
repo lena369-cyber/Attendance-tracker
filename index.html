@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Attendance-tracker — Editorial sustainability platform tracking low-carbon workforce presence, green commutes, and Scope 3 emissions in real time." />
-  <title>Attendance-tracker — Sustainable Presence &amp; Carbon Ledger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#047857" />
+  <meta name="description" content="Attendance-tracker — Turn every daily check-in into measurable climate action. Track green commutes, remote energy savings, and Scope 3 reductions across every device." />
+  <title>Attendance-tracker — Turn Every Check-In Into Climate Action</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script defer src="js/data.js"></script>
   <script defer src="js/app.js"></script>
@@ -16,35 +17,41 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Editorial Top Bar -->
+  <!-- Sticky Responsive Header -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="#home" class="brand" aria-label="Attendance-tracker Home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">ATTENDANCE-TRACKER<sup class="brand-reg">&reg;</sup></span>
+        <svg viewBox="0 0 40 40" aria-hidden="true" class="brand-svg">
+          <rect x="1.5" y="5.5" width="37" height="33" rx="10" fill="#0F1F18"></rect>
+          <rect x="1.5" y="1.5" width="37" height="33" rx="10" fill="#059669" stroke="#0F1F18" stroke-width="3"></rect>
+          <path d="M26 9.5C18.5 9.5 13.5 14 13.5 21.5c0 2 .6 3.6 1.5 4.8L25.5 15.8l-7.2 11.4c1 .4 2 .6 3.2.6 5.5 0 9-4 9-10.5 0-3-.9-5.6-4.5-7.8Z" fill="#FFFFFF" stroke="#0F1F18" stroke-width="1.4" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-name">Attendance<span class="brand-accent">Tracker</span></span>
       </a>
 
-      <div class="header-meta" aria-label="Live telemetry status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="mono-label">LEDGER LIVE</span>
-        <span class="meta-divider" aria-hidden="true">/</span>
-        <time class="mono-label" id="live-clock" datetime="">--:--:--</time>
-      </div>
-
-      <nav class="primary-nav" aria-label="Home sections">
-        <a href="#home" class="nav-link is-active" data-section="home">01. Home</a>
-        <a href="#tracker" class="nav-link" data-section="tracker">02. Live Tracker</a>
-        <a href="#impact" class="nav-link" data-section="impact">03. Impact Lab</a>
-        <a href="#manifesto" class="nav-link" data-section="manifesto">04. Manifesto</a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#features" class="nav-link" data-section="features">Features</a>
+        <a href="#how-it-works" class="nav-link" data-section="how-it-works">How it works</a>
+        <a href="#tracker" class="nav-link" data-section="tracker">Live Ledger</a>
+        <a href="#impact" class="nav-link" data-section="impact">Impact Lab</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="open-methodology-header">
-          Factors
+        <div class="live-clock-pill" aria-label="Live ledger time">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <time id="live-clock" datetime="">--:--:--</time>
+        </div>
+
+        <button type="button" class="btn btn-dark btn-sm hide-xs" id="open-methodology-header">
+          <span class="label-full">Factors</span>
+          <span class="label-short">Info</span>
         </button>
+
         <a href="#tracker" class="btn btn-primary btn-sm">
-          + Check In
+          <span class="label-full">+ Check In</span>
+          <span class="label-short">Check In</span>
         </a>
+
         <button
           type="button"
           class="menu-toggle"
@@ -55,26 +62,29 @@
         >
           <span></span>
           <span></span>
+          <span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
+  <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-inner">
       <div class="mobile-drawer-top">
-        <span class="mono-label">NAVIGATION / HOME</span>
+        <span class="mono-pill">ATTENDANCE-TRACKER</span>
         <button type="button" class="icon-close" id="close-drawer" aria-label="Close navigation menu">&times;</button>
       </div>
-      <nav class="mobile-nav" aria-label="Mobile home navigation">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
         <a href="#home" class="mobile-nav-link"><span>01</span> Home Overview</a>
-        <a href="#tracker" class="mobile-nav-link"><span>02</span> Live Attendance Tracker</a>
-        <a href="#impact" class="mobile-nav-link"><span>03</span> Carbon Impact Simulator</a>
-        <a href="#manifesto" class="mobile-nav-link"><span>04</span> Sustainability Manifesto</a>
+        <a href="#features" class="mobile-nav-link"><span>02</span> Sustainability Pillars</a>
+        <a href="#how-it-works" class="mobile-nav-link"><span>03</span> How It Works</a>
+        <a href="#tracker" class="mobile-nav-link"><span>04</span> Live Check-In Ledger</a>
+        <a href="#impact" class="mobile-nav-link"><span>05</span> Impact Lab &amp; Simulator</a>
+        <a href="#manifesto" class="mobile-nav-link"><span>06</span> Studio Pledge</a>
       </nav>
       <div class="mobile-drawer-footer">
-        <button type="button" class="btn btn-outline btn-full" id="mobile-methodology-btn">View Emission Factors</button>
+        <button type="button" class="btn btn-outline btn-full" id="mobile-methodology-btn">Emission Factors</button>
         <a href="#tracker" class="btn btn-primary btn-full mobile-cta-close">+ Log Sustainable Check-In</a>
       </div>
     </div>
@@ -82,166 +92,272 @@
 
   <main id="main-content">
     <!-- =========================================================
-         SECTION 1: HOME — ASYMMETRICAL EDITORIAL HERO
+         SECTION 1: HOME — NEO-BRUTALIST HERO + LIVE CONTROL CARD
          ========================================================= -->
-    <section class="hero-band" id="home" aria-labelledby="hero-title">
-      <div class="container">
-        <!-- Editorial Masthead Row -->
-        <div class="hero-eyebrow-grid">
-          <div class="eyebrow-left">
-            <span class="index-tag">01 / HOME</span>
-            <span class="mono-label muted">CLIMATE-FIRST WORKFORCE TELEMETRY</span>
+    <section class="hero-section" id="home" aria-labelledby="hero-title">
+      <div class="decor-grid" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Left Hero Content -->
+        <div class="hero-copy">
+          <span class="hero-pill">
+            <svg viewBox="0 0 24 24" class="pill-bolt" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"></path>
+            </svg>
+            Presence &middot; Green Commutes &middot; Scope 3
+          </span>
+
+          <h1 class="hero-title" id="hero-title">
+            Turn Every Check-In Into
+            <span class="title-highlight">
+              Climate Action
+              <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" class="title-swoosh">
+                <path d="M3 11c60-8 140-10 294-4" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"></path>
+              </svg>
+            </span>.
+          </h1>
+
+          <p class="hero-lead">
+            Run daily team attendance, low-carbon commute tracking, and hybrid energy
+            accounting with one fast, mobile-ready sustainability platform.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#tracker" class="btn btn-primary btn-lg">
+              Log Check-In
+              <svg viewBox="0 0 24 24" class="btn-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12l14 0"></path>
+                <path d="M13 18l6 -6"></path>
+                <path d="M13 6l6 6"></path>
+              </svg>
+            </a>
+            <a href="#how-it-works" class="btn btn-outline btn-lg">
+              See How It Works
+            </a>
           </div>
-          <div class="eyebrow-right">
-            <span class="mono-label">EDITION 2026 &mdash; SCOPE 3 COMMUTE &amp; PRESENCE</span>
-          </div>
+
+          <p class="hero-subnote">
+            <svg viewBox="0 0 24 24" class="subnote-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21a9 9 0 0 1 -9 -9a9 9 0 0 1 9 -9a9 9 0 0 1 9 9"></path>
+              <path d="M12 7v5l3 3"></path>
+            </svg>
+            Instant CO&#8322; savings per check-in &mdash; works seamlessly on every phone, tablet &amp; desktop.
+          </p>
         </div>
 
-        <!-- Asymmetrical Display Headline + Editorial Column -->
-        <div class="hero-asymmetry">
-          <div class="hero-headline-col">
-            <h1 class="display-title" id="hero-title">
-              <span class="line-block">SUSTAINABLE</span>
-              <span class="line-block line-offset">ATTENDANCE</span>
-              <span class="line-block line-serif">
-                <em>measured</em> in carbon.
+        <!-- Right Interactive Control Card (CombityBuzzer-inspired preview) -->
+        <div class="hero-card-wrap">
+          <!-- Decorative Sparkles (hidden on tiny phones to prevent overflow) -->
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="sparkle sparkle-tl">
+            <path d="M12 1.5c.6 4.9 2.6 8.3 10.5 10.5-7.9 2.2-9.9 5.6-10.5 10.5C11.4 17.6 9.4 14.2 1.5 12 9.4 9.8 11.4 6.4 12 1.5Z" fill="#FDE68A" stroke="#0F1F18" stroke-width="1.4" stroke-linejoin="round"></path>
+          </svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="sparkle sparkle-mr">
+            <path d="M12 1.5c.6 4.9 2.6 8.3 10.5 10.5-7.9 2.2-9.9 5.6-10.5 10.5C11.4 17.6 9.4 14.2 1.5 12 9.4 9.8 11.4 6.4 12 1.5Z" fill="#34D399" stroke="#0F1F18" stroke-width="1.4" stroke-linejoin="round"></path>
+          </svg>
+          <svg viewBox="0 0 120 24" aria-hidden="true" class="squiggle-bl" fill="none">
+            <path d="M2 14c10-12 20 8 30-2s20-10 30 0 20 10 30 0 16-8 26-2" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+
+          <div class="control-card">
+            <div class="control-top">
+              <span class="live-badge">
+                <span class="live-ping" aria-hidden="true">
+                  <span class="ping-ring"></span>
+                  <span class="ping-core"></span>
+                </span>
+                Live Ledger
               </span>
-            </h1>
+              <span class="round-tag">TODAY &middot; SCOPE 3</span>
+            </div>
+
+            <p class="control-kicker">TOP GREEN COMMUTERS</p>
+            <h2 class="control-heading">Daily Low-Carbon Leaders</h2>
+
+            <!-- Live Top-3 Populated by JS -->
+            <ol class="leader-list" id="hero-live-list"></ol>
+
+            <div class="control-footer">
+              <div class="online-status">
+                <svg viewBox="0 0 24 24" class="users-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path>
+                  <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  <path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path>
+                </svg>
+                <span id="hero-online-count">0 active today</span>
+              </div>
+              <a href="#tracker" class="buzz-circle">LOG</a>
+            </div>
           </div>
 
-          <aside class="hero-editorial-col" aria-label="Editorial introduction and live snapshot">
-            <div class="editorial-card">
-              <p class="editorial-lead">
-                Every daily check-in shapes an organization&rsquo;s footprint.
-                <strong>Attendance-tracker</strong> turns workplace presence into an open
-                climate ledger&mdash;tracking low-carbon commutes, remote energy savings,
-                and verified Scope 3 reductions in real time.
-              </p>
-
-              <div class="hero-cta-row">
-                <a href="#tracker" class="btn btn-primary">
-                  Open Live Tracker <span aria-hidden="true">&darr;</span>
-                </a>
-                <a href="#impact" class="btn btn-outline">
-                  Run Carbon Simulator
-                </a>
-              </div>
-
-              <!-- Architectural SVG Telemetry Graphic -->
-              <div class="hero-svg-frame" aria-hidden="true">
-                <svg viewBox="0 0 360 128" fill="none" class="hero-diagram">
-                  <rect x="0.5" y="0.5" width="359" height="127" stroke="currentColor" stroke-opacity="0.16" />
-                  <line x1="120" y1="0" x2="120" y2="128" stroke="currentColor" stroke-opacity="0.12" />
-                  <line x1="240" y1="0" x2="240" y2="128" stroke="currentColor" stroke-opacity="0.12" />
-                  <line x1="0" y1="64" x2="360" y2="64" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />
-                  <!-- Animated pulse path -->
-                  <path d="M16 96 C 68 96, 82 36, 134 42 C 186 48, 204 82, 250 32 C 282 14, 318 26, 344 20" stroke="#1B4332" stroke-width="2.5" />
-                  <circle cx="134" cy="42" r="5" fill="#B7F04B" stroke="#111311" stroke-width="1.5" />
-                  <circle cx="250" cy="32" r="5" fill="#B7F04B" stroke="#111311" stroke-width="1.5" />
-                  <circle cx="344" cy="20" r="6" fill="#111311" />
-                  <text x="14" y="22" class="svg-mono">NET CO2 DELTA</text>
-                  <text x="252" y="112" class="svg-mono">ZERO-EMISSION TARGET</text>
-                </svg>
-              </div>
+          <!-- Floating Rotated Mini Card -->
+          <div class="floating-mini-card" aria-live="polite">
+            <p class="mini-label">CO&#8322; AVOIDED</p>
+            <div class="mini-inner">
+              <span class="mini-status" id="hero-mini-rate">0% GREEN</span>
+              <span class="mini-value" id="hero-mini-co2">0.0 kg</span>
             </div>
-          </aside>
+          </div>
         </div>
+      </div>
 
-        <!-- Asymmetrical KPI Strip -->
-        <div class="kpi-grid" aria-label="Live sustainability attendance metrics">
-          <article class="kpi-card kpi-card-accent">
-            <div class="kpi-top">
-              <span class="mono-label">CHECK-INS TODAY</span>
-              <span class="kpi-badge">LIVE</span>
+      <!-- Responsive 4-Card KPI Strip -->
+      <div class="container">
+        <div class="kpi-strip" aria-label="Live sustainability attendance metrics">
+          <article class="kpi-box kpi-box-emerald">
+            <div class="kpi-box-top">
+              <span class="mono-pill-sm">CHECK-INS TODAY</span>
+              <span class="kpi-tag">LIVE</span>
             </div>
-            <div class="kpi-value" id="kpi-total-present">0</div>
-            <p class="kpi-foot" id="kpi-present-breakdown">0 on-site &middot; 0 remote</p>
+            <div class="kpi-num" id="kpi-total-present">0</div>
+            <p class="kpi-sub" id="kpi-present-breakdown">0 on-site &middot; 0 remote</p>
           </article>
 
-          <article class="kpi-card">
-            <div class="kpi-top">
-              <span class="mono-label">CO&#8322; AVOIDED TODAY</span>
-              <span class="kpi-index">01</span>
+          <article class="kpi-box">
+            <div class="kpi-box-top">
+              <span class="mono-pill-sm">CO&#8322; AVOIDED</span>
+              <span class="kpi-step">01</span>
             </div>
-            <div class="kpi-value"><span id="kpi-co2-saved">0.0</span> <span class="kpi-unit">kg</span></div>
-            <p class="kpi-foot">vs. solo combustion commute baseline</p>
+            <div class="kpi-num"><span id="kpi-co2-saved">0.0</span> <span class="kpi-unit">kg</span></div>
+            <p class="kpi-sub">vs. solo petrol commute</p>
           </article>
 
-          <article class="kpi-card">
-            <div class="kpi-top">
-              <span class="mono-label">GREEN TRANSIT SHARE</span>
-              <span class="kpi-index">02</span>
+          <article class="kpi-box">
+            <div class="kpi-box-top">
+              <span class="mono-pill-sm">GREEN TRANSIT</span>
+              <span class="kpi-step">02</span>
             </div>
-            <div class="kpi-value"><span id="kpi-green-rate">0</span><span class="kpi-unit">%</span></div>
-            <p class="kpi-foot">Walk, cycle, transit &amp; remote</p>
+            <div class="kpi-num"><span id="kpi-green-rate">0</span><span class="kpi-unit">%</span></div>
+            <p class="kpi-sub">Walk, cycle, rail &amp; remote</p>
           </article>
 
-          <article class="kpi-card kpi-card-offset">
-            <div class="kpi-top">
-              <span class="mono-label">STUDIO STREAK</span>
-              <span class="kpi-index">03</span>
+          <article class="kpi-box kpi-box-amber">
+            <div class="kpi-box-top">
+              <span class="mono-pill-sm">STUDIO STREAK</span>
+              <span class="kpi-step">03</span>
             </div>
-            <div class="kpi-value"><span id="kpi-streak">14</span> <span class="kpi-unit">days</span></div>
-            <p class="kpi-foot">Above 75% low-carbon threshold</p>
+            <div class="kpi-num"><span id="kpi-streak">14</span> <span class="kpi-unit">days</span></div>
+            <p class="kpi-sub">Above 75% green threshold</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Editorial Ticker / Hairline Marquee Band -->
-    <div class="editorial-strip" aria-hidden="true">
-      <div class="strip-track">
-        <span>ZERO-EMISSION COMMUTE LEDGER</span>
-        <span>&bull;</span>
-        <span>SCOPE 3 PRESENCE ACCOUNTING</span>
-        <span>&bull;</span>
-        <span>DEFRA-ALIGNED FACTORS</span>
-        <span>&bull;</span>
-        <span>HYBRID ENERGY STEWARDSHIP</span>
-        <span>&bull;</span>
-        <span>ZERO-EMISSION COMMUTE LEDGER</span>
-        <span>&bull;</span>
-        <span>SCOPE 3 PRESENCE ACCOUNTING</span>
-        <span>&bull;</span>
-        <span>DEFRA-ALIGNED FACTORS</span>
-        <span>&bull;</span>
-        <span>HYBRID ENERGY STEWARDSHIP</span>
-      </div>
-    </div>
-
     <!-- =========================================================
-         HOME BAND 02 — INTERACTIVE ATTENDANCE & CARBON TRACKER
+         3-COLUMN SUSTAINABILITY PILLARS (CombityBuzzer Features Style)
          ========================================================= -->
-    <section class="tracker-band" id="tracker" aria-labelledby="tracker-heading">
+    <section class="features-section" id="features" aria-labelledby="features-heading">
       <div class="container">
-        <div class="section-header-grid">
-          <div class="section-header-left">
-            <span class="index-tag">02 / LIVE TRACKER</span>
-            <h2 class="section-title" id="tracker-heading">
-              Daily Presence &amp; Commute Ledger
-            </h2>
-          </div>
-          <div class="section-header-right">
-            <p class="section-desc">
-              Log team check-ins with transport mode and distance. Savings are computed
-              instantly against a 171&nbsp;g&nbsp;CO&#8322;/km single-occupancy vehicle baseline and
-              stored locally in your browser.
-            </p>
-          </div>
+        <div class="section-center-head">
+          <span class="section-eyebrow">SUSTAINABILITY MODES</span>
+          <h2 class="section-heading" id="features-heading">Three ways to shrink your team&rsquo;s footprint</h2>
         </div>
 
-        <div class="tracker-asymmetry">
-          <!-- Left Sticky Form Column (4 cols) -->
-          <div class="tracker-form-col">
-            <form class="checkin-panel" id="checkin-form" novalidate>
-              <div class="panel-header">
-                <h3 class="panel-title">Log Check-In</h3>
-                <span class="mono-label">REAL-TIME ENTRY</span>
+        <div class="features-grid">
+          <article class="feature-card card-hover-emerald">
+            <span class="feature-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"></path>
+              </svg>
+            </span>
+            <h3>Zero-Transit</h3>
+            <p class="feature-bold">Work remote. Skip the tailpipe.</p>
+            <p class="feature-body">Credits avoided daily commutes minus marginal workstation energy for honest hybrid carbon accounting.</p>
+          </article>
+
+          <article class="feature-card card-hover-teal">
+            <span class="feature-icon icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 5.5l1.5 1.5l2.5 -2.5"></path>
+                <path d="M3.5 11.5l1.5 1.5l2.5 -2.5"></path>
+                <path d="M3.5 17.5l1.5 1.5l2.5 -2.5"></path>
+                <path d="M11 6l9 0"></path>
+                <path d="M11 12l9 0"></path>
+                <path d="M11 18l9 0"></path>
+              </svg>
+            </span>
+            <h3>Active &amp; Rail</h3>
+            <p class="feature-bold">Cycle, walk, or ride electric.</p>
+            <p class="feature-body">DEFRA-aligned emission factors compare every mode against a 171 g/km single-occupancy car baseline.</p>
+          </article>
+
+          <article class="feature-card card-hover-amber">
+            <span class="feature-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"></path>
+                <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"></path>
+                <path d="M9.7 17l4.6 0"></path>
+              </svg>
+            </span>
+            <h3>Energy Balance</h3>
+            <p class="feature-bold">Right-size office HVAC &amp; power.</p>
+            <p class="feature-body">Real-time on-site vs. remote ratios help facility teams match lighting and cooling to actual occupancy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4-STEP HOW IT WORKS (Outlined Giant Numbers)
+         ========================================================= -->
+    <section class="steps-section" id="how-it-works" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section-center-head">
+          <span class="section-eyebrow">HOW IT WORKS</span>
+          <h2 class="section-heading" id="steps-heading">From check-in to verified impact in four steps</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-number">01</span>
+            <h3>Select your unit</h3>
+            <p>Pick your studio or department and choose whether you are on-site, remote, or in the field.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-number">02</span>
+            <h3>Pick commute mode</h3>
+            <p>Choose bicycle, rail transit, walking, EV, carpool, or zero-transit remote work.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-number">03</span>
+            <h3>See CO&#8322; avoided</h3>
+            <p>Your daily carbon displacement is calculated instantly and added to the live studio ledger.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-number">04</span>
+            <h3>Export &amp; share</h3>
+            <p>Download clean CSV audits anytime or share daily studio progress directly via WhatsApp.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE ATTENDANCE & CARBON TRACKER
+         ========================================================= -->
+    <section class="tracker-section" id="tracker" aria-labelledby="tracker-heading">
+      <div class="container">
+        <div class="tracker-head">
+          <div>
+            <span class="section-eyebrow">LIVE LEDGER</span>
+            <h2 class="section-heading" id="tracker-heading">Daily Presence &amp; Commute Tracker</h2>
+          </div>
+          <p class="tracker-intro">
+            Log attendance with transport mode and round-trip distance. Records persist locally in your browser.
+          </p>
+        </div>
+
+        <div class="tracker-layout">
+          <!-- Check-In Form -->
+          <div class="tracker-form-wrap">
+            <form class="checkin-card" id="checkin-form" novalidate>
+              <div class="card-head-row">
+                <h3>Log Check-In</h3>
+                <span class="mono-pill-sm">REAL-TIME</span>
               </div>
 
-              <!-- Quick Preset Chips -->
               <div class="preset-block">
-                <span class="field-label">Quick Fill Team Member</span>
+                <span class="field-label">Quick Fill Preset</span>
                 <div class="preset-chips" role="group" aria-label="Quick fill presets">
                   <button type="button" class="chip" data-preset-name="Elena Vance" data-preset-dept="Architecture" data-preset-mode="bike" data-preset-dist="11">Elena &middot; Bike</button>
                   <button type="button" class="chip" data-preset-name="Kenji Sato" data-preset-dept="Engineering" data-preset-mode="transit" data-preset-dist="18">Kenji &middot; Rail</button>
@@ -265,7 +381,7 @@
 
               <div class="form-row-2">
                 <div class="form-group">
-                  <label for="member-dept" class="field-label">Studio Unit</label>
+                  <label for="member-dept" class="field-label">Unit</label>
                   <select id="member-dept" name="department" class="field-select">
                     <option value="Architecture">Architecture</option>
                     <option value="Engineering">Engineering</option>
@@ -300,8 +416,8 @@
 
               <div class="form-group">
                 <div class="label-split">
-                  <label for="commute-distance" class="field-label">Round-Trip Distance (km)</label>
-                  <span class="mono-label muted" id="distance-hint">Baseline: 14 km</span>
+                  <label for="commute-distance" class="field-label">Round-Trip (km)</label>
+                  <span class="mono-hint" id="distance-hint">Baseline: 14 km</span>
                 </div>
                 <input
                   type="number"
@@ -317,10 +433,9 @@
                 <span class="field-error" id="distance-error" role="alert"></span>
               </div>
 
-              <!-- Live Carbon Preview Box -->
               <div class="impact-preview" aria-live="polite">
                 <div>
-                  <span class="mono-label">PROJECTED SAVING</span>
+                  <span class="preview-label">PROJECTED SAVING</span>
                   <strong class="preview-val" id="preview-co2-impact">+2.32 kg CO&#8322;</strong>
                 </div>
                 <span class="preview-badge" id="preview-badge">LOW-CARBON</span>
@@ -332,9 +447,8 @@
             </form>
           </div>
 
-          <!-- Right Ledger Column (8 cols) -->
-          <div class="tracker-ledger-col">
-            <!-- Filter & Action Bar -->
+          <!-- Ledger Column -->
+          <div class="tracker-ledger-wrap">
             <div class="ledger-controls">
               <div class="search-wrap">
                 <label for="search-input" class="sr-only">Search attendance roster</label>
@@ -342,11 +456,11 @@
                   type="search"
                   id="search-input"
                   class="field-input"
-                  placeholder="Search member or unit..."
+                  placeholder="Search member, unit, or transport..."
                 />
               </div>
 
-              <div class="filter-row">
+              <div class="filter-bar">
                 <div class="segmented" role="group" aria-label="Filter by emission tier">
                   <button type="button" class="seg-btn is-active" data-filter-mode="all">All</button>
                   <button type="button" class="seg-btn" data-filter-mode="zero">Zero-Carbon</button>
@@ -354,8 +468,8 @@
                   <button type="button" class="seg-btn" data-filter-mode="remote">Remote</button>
                 </div>
 
-                <div class="select-cluster">
-                  <label for="filter-dept" class="sr-only">Filter by department</label>
+                <div class="select-pair">
+                  <label for="filter-dept" class="sr-only">Filter by unit</label>
                   <select id="filter-dept" class="field-select select-compact">
                     <option value="all">All Units</option>
                     <option value="Architecture">Architecture</option>
@@ -375,22 +489,21 @@
               </div>
 
               <div class="ledger-meta-bar">
-                <span class="mono-label" id="ledger-count">SHOWING 0 ENTRIES</span>
+                <span class="mono-pill-sm" id="ledger-count">SHOWING 0 ENTRIES</span>
                 <div class="ledger-actions">
-                  <button type="button" class="text-btn" id="open-methodology-btn">Methodology</button>
-                  <button type="button" class="text-btn" id="export-csv-btn">Export CSV</button>
-                  <button type="button" class="text-btn text-btn-danger" id="reset-data-btn">Reset Demo</button>
+                  <button type="button" class="action-link" id="open-methodology-btn">Methodology</button>
+                  <button type="button" class="action-link" id="export-csv-btn">Export CSV</button>
+                  <button type="button" class="action-link action-danger" id="reset-data-btn">Reset Demo</button>
                 </div>
               </div>
             </div>
 
-            <!-- Interactive Ledger Entries -->
             <div class="ledger-list" id="roster-list" aria-live="polite"></div>
 
             <div class="ledger-empty" id="roster-empty" hidden>
               <p class="empty-title">No matching attendance records.</p>
-              <p class="empty-sub">Adjust your filters or log a new check-in on the left.</p>
-              <button type="button" class="btn btn-outline btn-sm" id="clear-filters-btn">Clear All Filters</button>
+              <p class="empty-sub">Adjust your filters or log a new check-in.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="clear-filters-btn">Clear Filters</button>
             </div>
           </div>
         </div>
@@ -398,35 +511,38 @@
     </section>
 
     <!-- =========================================================
-         HOME BAND 03 — DARK EDITORIAL IMPACT LAB & SIMULATOR
+         DARK CONTRAST SECTION: IMPACT LAB & SIMULATOR (CombityBuzzer Dark Band)
          ========================================================= -->
-    <section class="impact-band" id="impact" aria-labelledby="impact-heading">
-      <div class="container">
-        <div class="section-header-grid section-header-dark">
-          <div class="section-header-left">
-            <span class="index-tag index-tag-lime">03 / IMPACT LAB</span>
-            <h2 class="section-title" id="impact-heading">
-              Weekly Telemetry &amp; Hybrid Scenario Model
-            </h2>
-          </div>
-          <div class="section-header-right">
-            <p class="section-desc">
-              Visualize five-day carbon displacement alongside a live policy simulator.
-              Adjust remote frequency and active transit adoption to project annual
-              footprint reduction.
-            </p>
-          </div>
+    <section class="impact-section" id="impact" aria-labelledby="impact-heading">
+      <div class="decor-dots" aria-hidden="true"></div>
+
+      <div class="container impact-container">
+        <div class="impact-top-copy">
+          <span class="live-badge live-badge-dark">
+            <span class="live-ping" aria-hidden="true">
+              <span class="ping-ring"></span>
+              <span class="ping-core"></span>
+            </span>
+            Live Telemetry
+          </span>
+          <h2 class="impact-title" id="impact-heading">
+            Built for the moment <span>every team</span> chooses cleaner transit.
+          </h2>
+          <p class="impact-desc">
+            Track five-day carbon displacement alongside a real-time policy simulator. Adjust
+            team headcount, remote frequency, and active commuting to project annual impact.
+          </p>
         </div>
 
-        <div class="impact-asymmetry">
-          <!-- Left: Interactive Weekly SVG Telemetry Chart (7 cols) -->
-          <div class="chart-card">
-            <div class="card-top-bar">
+        <div class="impact-grid">
+          <!-- Weekly Chart Card -->
+          <div class="dark-card">
+            <div class="dark-card-head">
               <div>
-                <span class="mono-label">MON&ndash;FRI CARBON DISPLACED</span>
-                <h3 class="card-heading">Weekly Low-Carbon Attendance Trend</h3>
+                <span class="mono-pill-dark">MON&ndash;FRI CARBON DISPLACED</span>
+                <h3>Weekly Attendance Trend</h3>
               </div>
-              <span class="mono-label lime-text" id="weekly-total-badge">0.0 kg / wk</span>
+              <span class="weekly-badge" id="weekly-total-badge">0.0 kg / wk</span>
             </div>
 
             <div class="chart-stage" id="chart-stage">
@@ -440,66 +556,64 @@
               <div class="chart-tooltip" id="chart-tooltip" role="status" hidden></div>
             </div>
 
-            <div class="chart-legend" id="chart-legend">
-              <span class="legend-item"><i class="swatch swatch-lime"></i> CO&#8322; Avoided (kg)</span>
-              <span class="legend-item"><i class="swatch swatch-bone"></i> Green Attendance Rate (%)</span>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="swatch swatch-mint"></i> CO&#8322; Avoided (kg)</span>
+              <span class="legend-item"><i class="swatch swatch-white"></i> Green Rate (%)</span>
             </div>
           </div>
 
-          <!-- Right: Interactive Policy Simulator (5 cols) -->
-          <div class="simulator-card">
-            <div class="card-top-bar">
+          <!-- Policy Simulator Card -->
+          <div class="dark-card">
+            <div class="dark-card-head">
               <div>
-                <span class="mono-label">SCENARIO ENGINE</span>
-                <h3 class="card-heading">Hybrid Policy Simulator</h3>
+                <span class="mono-pill-dark">SCENARIO ENGINE</span>
+                <h3>Hybrid Policy Simulator</h3>
               </div>
-              <button type="button" class="text-btn text-btn-lime" id="sync-sim-btn">Sync Roster</button>
+              <button type="button" class="sync-btn" id="sync-sim-btn">Sync Roster</button>
             </div>
 
             <div class="sim-controls">
               <div class="slider-group">
                 <div class="label-split">
-                  <label for="sim-team-size" class="field-label">Team Headcount</label>
-                  <output class="mono-value" id="sim-team-out" for="sim-team-size">40 members</output>
+                  <label for="sim-team-size" class="sim-label">Team Headcount</label>
+                  <output class="sim-output" id="sim-team-out" for="sim-team-size">40 members</output>
                 </div>
                 <input type="range" id="sim-team-size" min="5" max="500" step="5" value="40" class="range-input" />
               </div>
 
               <div class="slider-group">
                 <div class="label-split">
-                  <label for="sim-remote-days" class="field-label">Remote Days / Week</label>
-                  <output class="mono-value" id="sim-remote-out" for="sim-remote-days">2 days</output>
+                  <label for="sim-remote-days" class="sim-label">Remote Days / Week</label>
+                  <output class="sim-output" id="sim-remote-out" for="sim-remote-days">2 days</output>
                 </div>
                 <input type="range" id="sim-remote-days" min="0" max="5" step="1" value="2" class="range-input" />
               </div>
 
               <div class="slider-group">
                 <div class="label-split">
-                  <label for="sim-active-pct" class="field-label">Active / Rail Commute Adoption</label>
-                  <output class="mono-value" id="sim-active-out" for="sim-active-pct">65%</output>
+                  <label for="sim-active-pct" class="sim-label">Active / Rail Adoption</label>
+                  <output class="sim-output" id="sim-active-out" for="sim-active-pct">65%</output>
                 </div>
                 <input type="range" id="sim-active-pct" min="0" max="100" step="5" value="65" class="range-input" />
               </div>
             </div>
 
             <div class="sim-results">
-              <div class="sim-metric-primary">
-                <span class="mono-label">ANNUAL CARBON AVOIDED</span>
-                <div class="sim-big-num">
-                  <span id="sim-annual-co2">0.0</span> <span class="sim-unit">t CO&#8322;e / yr</span>
-                </div>
+              <div class="sim-primary">
+                <span class="mono-pill-dark">ANNUAL CARBON AVOIDED</span>
+                <div class="sim-big"><span id="sim-annual-co2">0.0</span> <small>t CO&#8322;e / yr</small></div>
                 <div class="sim-bar-track" aria-hidden="true">
                   <div class="sim-bar-fill" id="sim-progress-bar"></div>
                 </div>
               </div>
 
-              <div class="sim-secondary-grid">
-                <div class="sim-mini">
-                  <span class="mono-label">TREE EQUIVALENT</span>
+              <div class="sim-mini-grid">
+                <div class="sim-mini-box">
+                  <span class="mono-pill-dark">TREE EQUIVALENT</span>
                   <strong id="sim-trees">0 trees</strong>
                 </div>
-                <div class="sim-mini">
-                  <span class="mono-label">OFFICE ENERGY SAVED</span>
+                <div class="sim-mini-box">
+                  <span class="mono-pill-dark">OFFICE ENERGY SAVED</span>
                   <strong id="sim-kwh">0 kWh</strong>
                 </div>
               </div>
@@ -510,155 +624,111 @@
     </section>
 
     <!-- =========================================================
-         HOME BAND 04 — ASYMMETRICAL MANIFESTO & STUDIO PLEDGE
+         2-COLUMN MANIFESTO & PLEDGE SECTION
          ========================================================= -->
-    <section class="manifesto-band" id="manifesto" aria-labelledby="manifesto-heading">
-      <div class="container">
-        <div class="section-header-grid">
-          <div class="section-header-left">
-            <span class="index-tag">04 / MANIFESTO</span>
-            <h2 class="section-title" id="manifesto-heading">
-              Architecture of Accountable Presence
-            </h2>
-          </div>
-          <div class="section-header-right">
-            <p class="section-desc">
-              Attendance should never be surveillance. We replace clock-in rigidity with
-              transparent ecological stewardship across studio operations.
-            </p>
-          </div>
+    <section class="manifesto-section" id="manifesto" aria-labelledby="manifesto-heading">
+      <div class="container manifesto-grid">
+        <div class="manifesto-copy">
+          <span class="feature-icon icon-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 8l0 4l2 2"></path>
+              <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"></path>
+            </svg>
+          </span>
+          <h2 class="section-heading" id="manifesto-heading">Every check-in builds a cleaner record.</h2>
+          <p class="feature-body">
+            Attendance should empower climate transparency, not rigid surveillance. Every commute,
+            remote shift, and policy target stays auditable and ready for sustainability reporting.
+          </p>
+          <button type="button" class="btn btn-outline btn-sm" id="manifesto-factors-btn">
+            Inspect Emission Factors &rarr;
+          </button>
         </div>
 
-        <!-- Staggered Asymmetrical Editorial Cards -->
-        <div class="manifesto-grid">
-          <article class="manifesto-card manifesto-offset-1 reveal">
-            <span class="manifesto-num">01</span>
-            <h3 class="manifesto-title">Zero-Friction Check-Ins</h3>
-            <p class="manifesto-copy">
-              One deliberate check-in records physical presence, remote status, and transit
-              footprint in under five seconds&mdash;eliminating redundant timesheets while
-              surfacing commute patterns.
-            </p>
-            <span class="manifesto-tag">HUMAN-CENTERED TELEMETRY</span>
-          </article>
-
-          <article class="manifesto-card manifesto-offset-2 reveal">
-            <span class="manifesto-num">02</span>
-            <h3 class="manifesto-title">Scope 3 Commute Clarity</h3>
-            <p class="manifesto-copy">
-              Employee commuting accounts for up to 35% of a service studio&rsquo;s carbon
-              footprint. Quantifying mode choices empowers transit stipends and bike-first
-              policies backed by live data.
-            </p>
-            <button type="button" class="manifesto-link" id="manifesto-factors-btn">
-              Inspect Emission Factors &rarr;
-            </button>
-          </article>
-
-          <article class="manifesto-card manifesto-offset-3 reveal">
-            <span class="manifesto-num">03</span>
-            <h3 class="manifesto-title">Spatial Energy Balance</h3>
-            <p class="manifesto-copy">
-              Synced remote schedules reduce peak HVAC, lighting, and plug loads. Pairing
-              occupancy telemetry with building schedules prevents conditioning empty floors.
-            </p>
-            <span class="manifesto-tag">PASSIVE BUILDING EFFICIENCY</span>
-          </article>
-        </div>
-
-        <!-- Editorial Pledge Callout -->
-        <div class="pledge-band">
-          <div class="pledge-left">
-            <span class="index-tag">STUDIO PLEDGE</span>
-            <h3 class="pledge-title">
-              Commit your team to a <em>75% low-carbon</em> attendance baseline.
-            </h3>
-            <p class="pledge-desc">
-              Receive our quarterly sustainable attendance benchmark kit and open CSV ledger template.
-            </p>
-          </div>
-
+        <div class="pledge-card">
+          <span class="section-eyebrow">STUDIO PLEDGE</span>
+          <h3 class="pledge-heading">Commit your organization to a 75% low-carbon baseline.</h3>
           <form class="pledge-form" id="pledge-form" novalidate>
-            <div class="pledge-inputs">
-              <div class="form-group">
-                <label for="pledge-email" class="sr-only">Work or studio email</label>
-                <input
-                  type="email"
-                  id="pledge-email"
-                  class="field-input"
-                  placeholder="studio@organization.org"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="pledge-commitment" class="sr-only">Target commitment</label>
-                <select id="pledge-commitment" class="field-select">
-                  <option value="75% Green Commute">Target: 75% Green Commute</option>
-                  <option value="2+ Remote Days">Target: 2+ Remote Days / Wk</option>
-                  <option value="Net-Zero Transit">Target: Net-Zero Studio Transit</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-primary">Join Pledge</button>
+            <div class="form-group">
+              <label for="pledge-email" class="field-label">Organization Email</label>
+              <input
+                type="email"
+                id="pledge-email"
+                class="field-input"
+                placeholder="studio@organization.org"
+                required
+              />
             </div>
+            <div class="form-group">
+              <label for="pledge-commitment" class="field-label">Target Commitment</label>
+              <select id="pledge-commitment" class="field-select">
+                <option value="75% Green Commute">Target: 75% Green Commute</option>
+                <option value="2+ Remote Days">Target: 2+ Remote Days / Wk</option>
+                <option value="Net-Zero Transit">Target: Net-Zero Studio Transit</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Join Studio Pledge</button>
             <p class="pledge-feedback" id="pledge-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
+
+    <!-- =========================================================
+         CENTERED BOTTOM CTA SECTION (CombityBuzzer Finale Style)
+         ========================================================= -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="decor-grid decor-grid-center" aria-hidden="true"></div>
+      <div class="container cta-inner">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="cta-sparkle">
+          <path d="M12 1.5c.6 4.9 2.6 8.3 10.5 10.5-7.9 2.2-9.9 5.6-10.5 10.5C11.4 17.6 9.4 14.2 1.5 12 9.4 9.8 11.4 6.4 12 1.5Z" fill="#059669" stroke="#0F1F18" stroke-width="1.4" stroke-linejoin="round"></path>
+        </svg>
+        <h2 class="cta-title" id="cta-heading">Check In. Track. <span>Reduce.</span> Repeat.</h2>
+        <p class="cta-sub">Start logging sustainable studio attendance in under thirty seconds.</p>
+        <div class="cta-actions">
+          <a href="#tracker" class="btn btn-primary btn-lg">Open Live Tracker</a>
+          <a href="#impact" class="btn btn-dark btn-lg">Run Impact Simulator</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Editorial Footer -->
+  <!-- Responsive Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <div class="brand">
-            <span class="brand-mark" aria-hidden="true"></span>
-            <span class="brand-name">ATTENDANCE-TRACKER&reg;</span>
-          </div>
-          <p class="footer-note">
-            Editorial sustainability ledger for low-carbon teams, hybrid studios, and climate-conscious campuses.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <span class="mono-label">SECTIONS</span>
-          <ul class="footer-links">
-            <li><a href="#home">01. Home Overview</a></li>
-            <li><a href="#tracker">02. Live Tracker</a></li>
-            <li><a href="#impact">03. Impact Lab</a></li>
-            <li><a href="#manifesto">04. Manifesto</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <span class="mono-label">TOOLS</span>
-          <ul class="footer-links">
-            <li><button type="button" class="footer-btn-link" id="footer-methodology-btn">Emission Factors</button></li>
-            <li><button type="button" class="footer-btn-link" id="footer-export-btn">Download CSV Ledger</button></li>
-            <li>
-              <a
-                href="https://wa.me/?text=Attendance-tracker%20Sustainability%20Update"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-whatsapp-link"
-                id="footer-whatsapp-link"
-              >
-                <svg class="whatsapp-icon-inline" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38"/>
-                </svg>
-                <span>Share via WhatsApp</span>
-              </a>
-            </li>
-            <li><a href="#home">Back to Top &uarr;</a></li>
-          </ul>
-        </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="Attendance-tracker Home">
+          <svg viewBox="0 0 40 40" aria-hidden="true" class="brand-svg">
+            <rect x="1.5" y="5.5" width="37" height="33" rx="10" fill="#0F1F18"></rect>
+            <rect x="1.5" y="1.5" width="37" height="33" rx="10" fill="#059669" stroke="#0F1F18" stroke-width="3"></rect>
+            <path d="M26 9.5C18.5 9.5 13.5 14 13.5 21.5c0 2 .6 3.6 1.5 4.8L25.5 15.8l-7.2 11.4c1 .4 2 .6 3.2.6 5.5 0 9-4 9-10.5 0-3-.9-5.6-4.5-7.8Z" fill="#FFFFFF" stroke="#0F1F18" stroke-width="1.4" stroke-linejoin="round"></path>
+          </svg>
+          <span class="brand-name">Attendance<span class="brand-accent">Tracker</span></span>
+        </a>
+        <p class="footer-tagline">Check In. Track. Reduce. Repeat.</p>
       </div>
 
-      <div class="footer-bottom">
-        <span class="mono-label">&copy; 2026 ATTENDANCE-TRACKER STUDIO</span>
-        <span class="mono-label">LOCAL-FIRST &middot; ZERO EXTERNAL TRACKERS</span>
-      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#tracker">Live Tracker</a>
+        <button type="button" class="footer-link-btn" id="footer-methodology-btn">Emission Factors</button>
+        <button type="button" class="footer-link-btn" id="footer-export-btn">Export CSV</button>
+        <a
+          href="https://wa.me/?text=Attendance-tracker%20Sustainability%20Update"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-whatsapp-link"
+          id="footer-whatsapp-link"
+        >
+          <svg class="whatsapp-icon-inline" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38"/>
+          </svg>
+          <span>WhatsApp Share</span>
+        </a>
+      </nav>
+
+      <p class="footer-copy">&copy; 2026 Attendance-tracker</p>
     </div>
   </footer>
 
@@ -668,25 +738,21 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <span class="mono-label">TRANSPARENT ACCOUNTING</span>
+          <span class="section-eyebrow">TRANSPARENT ACCOUNTING</span>
           <h3 class="modal-title" id="modal-title">Emission Factors &amp; Formula</h3>
         </div>
         <button type="button" class="icon-close" id="modal-close" aria-label="Close methodology dialog">&times;</button>
       </div>
-
       <div class="modal-body">
         <p class="modal-intro">
-          CO&#8322; avoided per check-in is calculated by comparing each member&rsquo;s
-          chosen commute factor against a single-occupancy petrol car baseline
-          (<strong>171 g CO&#8322;e / km</strong>, DEFRA passenger-km average):
+          CO&#8322; avoided per check-in compares each member&rsquo;s chosen commute factor against a
+          single-occupancy petrol car baseline (<strong>171 g CO&#8322;e / km</strong>):
         </p>
         <pre class="formula-block"><code>CO2_saved (kg) = ((171 - mode_factor) &times; round_trip_km) / 1000</code></pre>
         <p class="modal-intro">
           For <strong>Remote / Zero-Transit</strong> check-ins, we credit a conservative
-          <strong>14 km</strong> avoided average commute minus marginal home workstation draw
-          (net ~<strong>2.10 kg CO&#8322;</strong> saved per day).
+          <strong>14 km</strong> avoided commute minus marginal home workstation draw (~<strong>2.10 kg CO&#8322;</strong> net saved).
         </p>
-
         <div class="factor-table-wrap">
           <table class="factor-table">
             <thead>
@@ -703,7 +769,7 @@
     </div>
   </div>
 
-  <!-- Floating Editorial WhatsApp Action -->
+  <!-- Matching-Color Responsive WhatsApp Floating Button -->
   <a
     href="https://wa.me/?text=Attendance-tracker%20Sustainability%20Update"
     target="_blank"
@@ -721,7 +787,7 @@
     <span class="whatsapp-fab-label">WhatsApp</span>
   </a>
 
-  <!-- Toast Live Region -->
+  <!-- Toast Notifications -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
